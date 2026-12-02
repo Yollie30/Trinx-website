@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#213f2d">
+  <meta name="description" content="Meet Trinx. Fruit-flavoured drinks with a hint of rooibos and a pop of boba. Discover Sweet Mango, Sweet Litchi and Passionfruit.">
+  <title>Trinx — Boba in a Bottle</title>
+  <link rel="icon" href="./Images/logo.png">
+  <style>
+    :root {
+      --green: #213f2d;
+      --cream: #f6f4e9;
+      --sage: #dbe0ca;
+      --orange: #f3bb65;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--green);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #d77839;
+      outline-offset: 5px;
+    }
+
+    .wrap {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 5%;
+    }
+
+    header {
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #213f2d25;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+
+    .brand img {
+      width: 47px;
+      height: 47px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      opacity: .65;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      border-radius: 40px;
+      padding: 18px 26px;
+      background: var(--green);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid var(--green);
+      cursor: pointer;
+    }
+
+    .pill.light {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 690px;
+      padding-top: 30px;
+      padding-bottom: 35px;
+      gap: 5%;
+    }
+
+    .hero-copy {
+      padding: 45px 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(65px, 6.8vw, 100px);
+      font-weight: 400;
+      letter-spacing: -5px;
+      line-height: .98;
+      margin: 27px 0;
+    }
+
+    .hero h1 em {
+      font-weight: 400;
+      color: #63815a;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 355px;
+      margin: 0 0 25px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-width: 0;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 650px;
+      object-fit: cover;
+      border-radius: 180px 180px 16px 16px;
+      display: block;
+      transition: opacity .2s;
+    }
+
+    .stamp {
+      position: absolute;
+      right: -15px;
+      top: 30px;
+      background: var(--orange);
+      border: 1px solid #213f2d55;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(12deg);
+      font-family: Georgia, serif;
+      font-size: 21px;
+      text-align: center;
+      box-shadow: 0 0 0 7px var(--cream);
+    }
+
+    .stamp span {
+      font-family: Arial;
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin: 5px;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      right: 22px;
+      color: white;
+      background: #183120d9;
+      padding: 16px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .caption strong {
+      font-family: Georgia;
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .caption span {
+      font-size: 11px;
+    }
+
+    .flavour-pick {
+      margin-top: auto;
+      padding-top: 28px;
+    }
+
+    .flavour-pick > span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: none;
+      border: 1px solid #213f2d40;
+      border-radius: 30px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e9a331;
+    }
+
+    .tab:nth-child(2) .dot {
+      background: #bf6973;
+    }
+
+    .tab:nth-child(3) .dot {
+      background: #8d689b;
+    }
+
+    .tab[aria-pressed=true] {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .ticker {
+      background: var(--green);
+      color: var(--cream);
+      padding: 23px 0;
+      overflow: hidden;
+    }
+
+    .ticker div {
+      display: flex;
+      justify-content: space-evenly;
+      gap: 35px;
+      white-space: nowrap;
+      font-family: Georgia;
+      font-size: 22px;
+    }
+
+    .ticker i {
+      font-size: 15px;
+      color: #b4c495;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 95px 10% 65px;
+    }
+
+    .intro h2,
+    .section-head h2,
+    .story h2,
+    .contact h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(40px, 4.5vw, 62px);
+      line-height: 1.06;
+      letter-spacing: -2px;
+      margin: 18px 0 22px;
+    }
+
+    .intro p {
+      max-width: 540px;
+      margin: auto;
+      line-height: 1.7;
+      color: #53624f;
+    }
+
+    .range {
+      padding-bottom: 95px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      font-size: 42px;
+      margin: 0;
+    }
+
+    .section-head p {
+      font-size: 13px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product-image {
+      overflow: hidden;
+      border-radius: 140px 140px 8px 8px;
+      position: relative;
+      display: block;
+      cursor: zoom-in;
+      background: #e6deca;
+    }
+
+    .product-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: .75;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    .product-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .zoom {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: var(--cream);
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .product small {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-top: 22px;
+    }
+
+    .product h3 {
+      font-family: Georgia;
+      font-size: 29px;
+      font-weight: 400;
+      margin: 8px 0;
+    }
+
+    .product p {
+      font-size: 13px;
+      color: #5f6858;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .product > a:last-child {
+      display: inline-block;
+      border-bottom: 1px solid #213f2d88;
+      padding: 13px 0 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .story {
+      background: var(--sage);
+      padding: 75px 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9%;
+      align-items: center;
+    }
+
+    .story-art img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px #213f2d15;
+    }
+
+    .story p {
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 440px;
+    }
+
+    .steps {
+      display: flex;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid #213f2d35;
+      margin-top: 30px;
+    }
+
+    .steps div {
+      flex: 1;
+    }
+
+    .steps b {
+      display: block;
+      font-family: Georgia;
+      font-size: 29px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .steps span {
+      font-size: 12px;
+    }
+
+    .contact {
+      padding-top: 95px;
+      padding-bottom: 85px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 9%;
+    }
+
+    .contact h2 {
+      margin-top: 20px;
+    }
+
+    .contact p {
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 365px;
+    }
+
+    .contacts {
+      border-top: 1px solid #213f2d40;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid #213f2d40;
+    }
+
+    .person strong {
+      font-family: Georgia;
+      font-weight: 400;
+      font-size: 24px;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .person span {
+      font-size: 13px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    .general {
+      display: flex;
+      gap: 24px;
+      margin-top: 22px;
+      font-size: 13px;
+    }
+
+    .mail {
+      display: inline-block;
+      border-bottom: 1px solid;
+      padding-bottom: 5px;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--green);
+      color: var(--cream);
+      padding: 40px 0;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer .brand img {
+      display: none;
+    }
+
+    .footer p {
+      font-size: 12px;
+    }
+
+    .footer > a {
+      font-size: 12px;
+    }
+
+    dialog {
+      padding: 0;
+      border: 0;
+      max-width: 90vw;
+      max-height: 93vh;
+      background: transparent;
+      overflow: visible;
+    }
+
+    dialog::backdrop {
+      background: #0e251be6;
+    }
+
+    dialog img {
+      max-height: 88vh;
+      max-width: 88vw;
+      display: block;
+      border-radius: 8px;
+    }
+
+    dialog button {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    @media (min-width: 1500px) {
+      .hero {
+        min-height: 740px;
+      }
+      .hero-photo {
+        height: 700px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .wrap {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+      header {
+        height: 78px;
+      }
+      .brand {
+        font-size: 33px;
+      }
+      nav {
+        gap: 18px;
+      }
+      nav .pill {
+        padding: 12px 16px;
+      }
+      nav a:first-child {
+        display: none;
+      }
+      .hero {
+        gap: 6%;
+        min-height: 570px;
+      }
+      .hero-copy {
+        padding-top: 25px;
+      }
+      .hero h1 {
+        font-size: 64px;
+        letter-spacing: -3px;
+      }
+      .hero p {
+        font-size: 14px;
+      }
+      .hero-photo {
+        height: 555px;
+      }
+      .stamp {
+        width: 85px;
+        height: 85px;
+        font-size: 17px;
+        right: -8px;
+      }
+      .stamp span {
+        font-size: 7px;
+      }
+      .caption {
+        left: 10px;
+        right: 10px;
+        padding: 12px;
+      }
+      .caption strong {
+        font-size: 20px;
+      }
+      .caption span {
+        display: none;
+      }
+      .tab {
+        padding: 9px 11px;
+      }
+      .products {
+        gap: 16px;
+      }
+      .product h3 {
+        font-size: 24px;
+      }
+      .story-grid {
+        gap: 5%;
+      }
+      .story h2 {
+        font-size: 43px;
+      }
+      .contact {
+        gap: 5%;
+      }
+      .person {
+        align-items: start;
+        gap: 15px;
+        flex-direction: column;
+      }
+      .intro {
+        padding-top: 65px;
+      }
+      .ticker div {
+        font-size: 19px;
+      }
+      .ticker div span:last-child {
+        display: none;
+      }
+    }
+
+    @media (max-width: 550px) {
+      header nav {
+        gap: 18px;
+      }
+      header nav > a:nth-child(2) {
+        display: none;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 0;
+        gap: 30px;
+        padding-bottom: 30px;
+      }
+      .hero-copy {
+        padding-top: 30px;
+      }
+      .hero h1 {
+        font-size: 73px;
+        margin: 20px 0;
+      }
+      .hero p {
+        max-width: 310px;
+      }
+      .hero-photo {
+        height: auto;
+        aspect-ratio: .79;
+        border-radius: 150px 150px 12px 12px;
+      }
+      .hero-visual {
+        margin: 0 5px;
+      }
+      .flavour-pick {
+        padding-top: 25px;
+      }
+      .stamp {
+        width: 100px;
+        height: 100px;
+        right: -8px;
+        top: 16px;
+        font-size: 20px;
+      }
+      .caption span {
+        display: block;
+      }
+      .intro {
+        padding: 60px 6% 45px;
+      }
+      .intro h2 {
+        font-size: 43px;
+      }
+      .intro p {
+        font-size: 14px;
+      }
+      .section-head {
+        align-items: start;
+        gap: 12px;
+        flex-direction: column;
+      }
+      .section-head h2 {
+        font-size: 36px;
+      }
+      .section-head p {
+        margin: 0;
+      }
+      .products {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+      .product-image img {
+        aspect-ratio: .88;
+      }
+      .product h3 {
+        font-size: 30px;
+      }
+      .range {
+        padding-bottom: 60px;
+      }
+      .story {
+        padding: 50px 0;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+      .story-art {
+        order: 2;
+      }
+      .story h2 {
+        font-size: 44px;
+      }
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 60px;
+        padding-bottom: 55px;
+      }
+      .person {
+        flex-direction: row;
+      }
+      .general {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .footer {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .footer p {
+        flex-basis: 60%;
+        line-height: 1.7;
+      }
+      .ticker div {
+        justify-content: center;
+      }
+      .ticker div span:nth-of-type(3) {
+        display: none;
+      }
+      .ticker div i:last-child {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Trinx home">
+        <img src="./Images/logo.png" alt="Trinx leaf emblem">
+        trinx<span style="font-size:9px;letter-spacing:0;align-self:start;margin-top:9px">®</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#flavours">The flavours</a>
+        <a href="#experience">The Trinx experience</a>
+        <a href="#contact" class="pill">Let's talk <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">A whole new boba experience</span>
+          <h1>A little sip.<br>A big <em>pop.</em></h1>
+          <p>Meet your new feel-good refreshment. Fruity flavours, a hint of rooibos, and a little boba magic. All in one bottle.</p>
+          <a href="#flavours" class="pill">Find your flavour <span>↘</span></a>
+          <div class="flavour-pick">
+            <span>PICK YOUR FIRST SIP</span>
+            <div class="tabs" aria-label="Choose featured flavour">
+              <button class="tab" data-flavour="mango" aria-pressed="true"><i class="dot"></i>Mango</button>
+              <button class="tab" data-flavour="litchi" aria-pressed="false"><i class="dot"></i>Litchi</button>
+              <button class="tab" data-flavour="passionfruit" aria-pressed="false"><i class="dot"></i>Passionfruit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img class="hero-photo" id="hero-photo" src="./Images/mango.jpg" alt="Trinx Sweet Mango bottle with mangoes, strawberries and boba">
+          <div class="stamp">
+            <span>TRINX ORIGINAL</span>
+            Boba in<br>a Bottle
+            <span>SIP. POP. SMILE.</span>
+          </div>
+          <div class="caption" aria-live="polite">
+            <strong id="flavour-title">Sweet Mango</strong>
+            <span id="flavour-boba">with Strawberry Boba · 500 ml</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div>
+      <span>Fruit-forward flavour</span>
+      <i>✳</i>
+      <span>A hint of rooibos</span>
+      <i>✳</i>
+      <span>A pop of boba</span>
+      <i>✳</i>
+      <span>Boba in a Bottle</span>
+    </div>
+  </div>
+
+  <section class="intro">
+    <span class="eyebrow">Refreshingly different</span>
+    <h2>Good things come<br>with a little pop.</h2>
+    <p>Your favourite fruity sip just got more interesting. Discover three playful pairings that bring fruit flavour, rooibos and boba together in a whole new way.</p>
+  </section>
+
+  <section class="range wrap" id="flavours">
+    <div class="section-head">
+      <h2>Find your happy flavour.</h2>
+      <p>Three bottles. Three delicious personalities.</p>
+    </div>
+
+    <div class="products">
+      <article class="product">
+        <a href="./Images/mango.jpg" class="product-image" data-zoom="" aria-label="View Sweet Mango bottle photo">
+          <img src="./Images/mango.jpg" alt="Sweet Mango Trinx with Strawberry Boba" loading="lazy">
+          <span class="zoom">↗</span>
+        </a>
+        <small>SUNSHINE IN A BOTTLE</small>
+        <h3>Sweet Mango</h3>
+        <p>Tropical mango flavour meets Strawberry Boba.<br>A hint of rooibos · 500 ml</p>
+        <a href="mailto:sales@trinx.co.za?subject=Sweet%20Mango%20enquiry">Make it mango ↗</a>
+      </article>
+
+      <article class="product">
+        <a href="./Images/litchi.jpg" class="product-image" data-zoom="" aria-label="View Sweet Litchi bottle photo">
+          <img src="./Images/litchi.jpg" alt="Sweet Litchi Trinx with Cherry Boba" loading="lazy">
+          <span class="zoom">↗</span>
+        </a>
+        <small>A SWEET LITTLE ESCAPE</small>
+        <h3>Sweet Litchi</h3>
+        <p>Delicate litchi flavour meets Cherry Boba.<br>A hint of rooibos · 500 ml</p>
+        <a href="mailto:sales@trinx.co.za?subject=Sweet%20Litchi%20enquiry">Love a little litchi ↗</a>
+      </article>
+
+      <article class="product">
+        <a href="./Images/passionfruit.jpg" class="product-image" data-zoom="" aria-label="View Passionfruit bottle photo">
+          <img src="./Images/passionfruit.jpg" alt="Passionfruit Trinx with Litchi Boba" loading="lazy">
+          <span class="zoom">↗</span>
+        </a>
+        <small>BRIGHT. BOLD. BEAUTIFULLY FRUITY.</small>
+        <h3>Passionfruit</h3>
+        <p>Vibrant passionfruit flavour meets Litchi Boba.<br>A hint of rooibos · 500 ml</p>
+        <a href="mailto:sales@trinx.co.za?subject=Passionfruit%20enquiry">Pick passionfruit ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="story" id="experience">
+    <div class="wrap story-grid">
+      <div class="story-art">
+        <img src="./Images/contact-card.jpg" alt="Trinx Boba in a Bottle brand card with illustrated bottle and contact details" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">Meet Trinx</span>
+        <h2>A whole new<br>way to boba.</h2>
+        <p>Big on flavour. Full of personality. Trinx brings a playful twist to your everyday drink, with fruity pairings and boba waiting to join the fun.</p>
+        <p>From that first fruity taste to the last little pop, it's an invitation to take a moment and enjoy something different.</p>
+        <div class="steps">
+          <div><b>01 / Sip</b><span>Find your fruity favourite.</span></div>
+          <div><b>02 / Pop</b><span>Discover your boba pairing.</span></div>
+          <div><b>03 / Smile</b><span>Enjoy the Trinx moment.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div>
+      <span class="eyebrow">A good conversation starts here</span>
+      <h2>Let's make<br>something <em>pop.</em></h2>
+      <p>Want to try Trinx, stock our bottles or find out more? Get in touch. We'd love to hear from you.</p>
+      <a class="mail" href="mailto:sales@trinx.co.za">Start a conversation ↗</a>
+    </div>
+
+    <div>
+      <div class="contacts">
+        <div class="person">
+          <div>
+            <strong>Chantelle</strong>
+            <span>Let's talk Trinx.</span>
+          </div>
+          <div class="contact-links">
+            <a href="tel:+27662075338">066 207 5338 ↗</a>
+            <a href="mailto:chantelle@trinx.co.za">chantelle@trinx.co.za</a>
+          </div>
+        </div>
+
+        <div class="person">
+          <div>
+            <strong>Neville</strong>
+            <span>Say hello.</span>
+          </div>
+          <div class="contact-links">
+            <a href="tel:+27716854133">071 685 4133 ↗</a>
+            <a href="mailto:neville@trinx.co.za">neville@trinx.co.za</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="general">
+        <a href="mailto:info@trinx.co.za">General: info@trinx.co.za ↗</a>
+        <a href="mailto:sales@trinx.co.za">Sales: sales@trinx.co.za ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer">
+      <a class="brand" href="#top">trinx</a>
+      <p>Boba in a Bottle.<br>A whole new boba experience.</p>
+      <a href="#top">Back to the good stuff ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="photo-dialog" aria-label="Product photo">
+    <img id="large-photo" alt="">
+    <button aria-label="Close photo">×</button>
+  </dialog>
+
+  <script>
+    const flavours = {
+      mango: {
+        title: 'Sweet Mango',
+        boba: 'Strawberry Boba',
+        alt: 'Trinx Sweet Mango bottle with mangoes, strawberries and boba'
+      },
+      litchi: {
+        title: 'Sweet Litchi',
+        boba: 'Cherry Boba',
+        alt: 'Trinx Sweet Litchi bottle with litchis and Cherry Boba'
+      },
+      passionfruit: {
+        title: 'Passionfruit',
+        boba: 'Litchi Boba',
+        alt: 'Trinx Passionfruit bottle with passionfruit and Litchi Boba'
+      }
+    };
+
+    document.querySelectorAll('.tab').forEach(button => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.flavour;
+        const f = flavours[key];
+
+        document.querySelectorAll('.tab').forEach(b => {
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+
+        const img = document.getElementById('hero-photo');
+        img.src = './Trinx — Boba in a Bottle_files/' + key + '.jpg';
+        img.alt = f.alt;
+
+        document.getElementById('flavour-title').textContent = f.title;
+        document.getElementById('flavour-boba').textContent = 'with ' + f.boba + ' · 500 ml';
+      });
+    });
+
+    const dialog = document.getElementById('photo-dialog');
+
+    document.querySelectorAll('[data-zoom]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById('large-photo').src = a.href;
+        document.getElementById('large-photo').alt = a.querySelector('img').alt;
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
+</body>
+</html>
